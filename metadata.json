@@ -1,0 +1,6 @@
+{
+  "name": "Operator Profile",
+  "description": "A tactical military/futuristic FPS game UI inspired personal portfolio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

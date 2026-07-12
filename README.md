@@ -4,7 +4,7 @@ A modern, responsive, and performance-focused developer portfolio built to showc
 
 Designed with a futuristic HUD-inspired interface, smooth animations, and a clean user experience, this portfolio reflects both my development skills and design approach.
 
-🌐 **Live Website:** https://your-domain.com
+🌐 **Live Website:** https://ashwin-pillai.vercel.app/
 
 ---
 
@@ -82,7 +82,7 @@ portfolio/
 ### Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/portfolio.git
+git clone https://github.com/Ashwin-Pillai-22/Ashwin-Pillai
 ```
 
 ### Navigate to the project
@@ -116,41 +116,6 @@ VITE_EMAILJS_PUBLIC_KEY=
 ```
 
 > **Note:** Never commit your `.env` file.
-
----
-
-## 📦 Build for Production
-
-```bash
-npm run build
-```
-
-Preview the production build:
-
-```bash
-npm run preview
-```
-
----
-
-## 📸 Screenshots
-
-Add screenshots of your portfolio here.
-
-```text
-README Assets/
-├── home.png
-├── about.png
-├── projects.png
-├── certifications.png
-└── contact.png
-```
-
-Example:
-
-```md
-![Home](./screenshots/home.png)
-```
 
 ---
 
@@ -230,7 +195,7 @@ These assets are **not covered** under the MIT License and may not be copied, mo
 
 **Ashwin Pillai**
 
-- 🌐 Portfolio: https://your-domain.com
+- 🌐 Portfolio: https://ashwin-pillai.vercel.app/
 - 💼 LinkedIn: https://linkedin.com/in/ashwin-pillai-hello-world
 - 🐙 GitHub: https://github.com/Ashwin-Pillai-22
 

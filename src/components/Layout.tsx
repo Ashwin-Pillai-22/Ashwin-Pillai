@@ -1,29 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Navbar } from './Navbar';
 
 export function Layout({ children }: { children?: React.ReactNode }) {
-  const [bgImage, setBgImage] = useState('/background.png');
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const aboutSection = document.getElementById('about');
-      if (aboutSection && window.scrollY >= aboutSection.offsetTop - window.innerHeight / 2) {
-        setBgImage('/other.png');
-      } else {
-        setBgImage('/background.png');
-      }
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
     <div className="min-h-screen bg-background text-text-primary flex flex-col font-sans selection:bg-danger/30 selection:text-danger">
-      {/* Main Background Image */}
-      <div 
-        className="fixed inset-0 pointer-events-none z-[-2] bg-cover bg-center bg-no-repeat transition-all duration-700 mix-blend-luminosity opacity-40"
-        style={{ backgroundImage: `url(${bgImage})` }}
+      {/* Ambient background (CSS only — no image requests) */}
+      <div
+        className="fixed inset-0 pointer-events-none z-[-2] opacity-40"
+        style={{
+          background:
+            'radial-gradient(circle at 20% 20%, rgba(255, 77, 77, 0.18), transparent 55%), radial-gradient(circle at 80% 0%, rgba(0, 229, 255, 0.12), transparent 50%), radial-gradient(circle at 50% 100%, rgba(255, 77, 77, 0.1), transparent 60%)',
+        }}
       />
 
       {/* Dynamic Grid Background */}

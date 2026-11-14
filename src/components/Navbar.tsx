@@ -17,21 +17,32 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState('#home');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const onScroll = () => setIsScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
 
-      // Scroll spy logic
-      let currentSection = '#home';
-      for (const link of navLinks) {
-        const section = document.querySelector(link.path);
-        if (section && window.scrollY >= (section as HTMLElement).offsetTop - 200) {
-          currentSection = link.path;
+    // Scroll spy without reading layout on every scroll event (avoids forced reflow).
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const link = navLinks.find((l) => l.path === `#${entry.target.id}`);
+            if (link) setActiveSection(link.path);
+          }
         }
-      }
-      setActiveSection(currentSection);
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
+    );
+
+    navLinks.forEach((link) => {
+      const section = document.querySelector(link.path);
+      if (section) observer.observe(section);
+    });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      observer.disconnect();
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
@@ -100,6 +111,10 @@ export function Navbar() {
 
           {/* Mobile Menu Toggle */}
           <button
+            type="button"
+            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
             className="md:hidden text-text-primary hover:text-danger transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
@@ -112,6 +127,7 @@ export function Navbar() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}

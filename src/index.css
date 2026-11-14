@@ -1,6 +1,39 @@
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @import "tailwindcss";
+
+/* Self-hosted fonts (no render-blocking third-party stylesheet).
+   Space Grotesk and JetBrains Mono ship as variable fonts, so one file
+   covers the whole weight range instead of one file per weight. */
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Rajdhani';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/rajdhani-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Rajdhani';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/rajdhani-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono.woff2') format('woff2');
+}
 
 @theme {
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
@@ -114,14 +147,14 @@
   .glitch-text::before {
     left: 2px;
     text-shadow: -1px 0 red;
-    clip: rect(24px, 550px, 90px, 0);
+    clip-path: inset(24px 0 55% 0);
     animation: glitch-anim 2s infinite linear alternate-reverse;
   }
   
   .glitch-text::after {
     left: -2px;
     text-shadow: -1px 0 blue;
-    clip: rect(85px, 550px, 140px, 0);
+    clip-path: inset(62% 0 12px 0);
     animation: glitch-anim 2.5s infinite linear alternate-reverse;
   }
 
@@ -135,9 +168,25 @@
 
 @keyframes glitch-anim {
   0% {
-    clip: rect(31px, 9999px, 94px, 0);
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-2px, 1px, 0);
+  }
+  50% {
+    transform: translate3d(2px, -1px, 0);
+  }
+  75% {
+    transform: translate3d(-1px, -2px, 0);
   }
   100% {
-    clip: rect(12px, 9999px, 43px, 0);
+    transform: translate3d(1px, 2px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-text::before,
+  .glitch-text::after {
+    animation: none;
   }
 }

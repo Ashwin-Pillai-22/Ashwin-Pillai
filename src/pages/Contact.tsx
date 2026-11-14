@@ -13,10 +13,9 @@ export function Contact({ id }: { id?: string }) {
   const [alertType, setAlertType] = useState<"success" | "danger">("success");
 
   const socials = [
-    [Github, 'https://github.com/Ashwin-Pillai-22'],
-    [Linkedin, 'https://www.linkedin.com/in/ashwin-pillai-hello-world/'],
-    [Instagram, 'https://www.instagram.com/ashwinx_0/'],
-
+    { icon: Github, label: 'GitHub', link: 'https://github.com/Ashwin-Pillai-22' },
+    { icon: Linkedin, label: 'LinkedIn', link: 'https://www.linkedin.com/in/ashwin-pillai-hello-world/' },
+    { icon: Instagram, label: 'Instagram', link: 'https://www.instagram.com/ashwinx_0/' },
   ]
 
   const [formData, setFormData] = useState({
@@ -135,9 +134,17 @@ export function Contact({ id }: { id?: string }) {
           <div className="space-y-4">
             <h2 className="font-mono text-xs tracking-widest text-text-muted uppercase">LET'S CONNECT</h2>
             <div className="flex gap-4">
-              {socials.map(([Icon, link], i) => (
-                <a key={i} href={link} target='_blank' className="w-10 h-10 rounded-sm border border-white/10 flex items-center justify-center bg-surface hover:border-danger hover:text-danger transition-colors text-text-muted">
-                  <Icon className="w-4 h-4" />
+              {socials.map(({ icon: Icon, label, link }, i) => (
+                <a
+                  key={i}
+                  href={link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  title={label}
+                  className="w-10 h-10 rounded-sm border border-white/10 flex items-center justify-center bg-surface hover:border-danger hover:text-danger transition-colors text-text-muted"
+                >
+                  <Icon className="w-4 h-4" aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -152,24 +159,28 @@ export function Contact({ id }: { id?: string }) {
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="font-mono text-xs tracking-widest text-text-muted">YOUR NAME</label>
+                  <label htmlFor="contact-name" className="font-mono text-xs tracking-widest text-text-muted">YOUR NAME</label>
                   <input
+                    id="contact-name"
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
                     type="text"
+                    autoComplete="name"
                     placeholder="Enter your name"
                     required
                     className="w-full bg-background border border-white/10 p-3 font-mono text-sm text-white focus:outline-none focus:border-danger transition-colors"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="font-mono text-xs tracking-widest text-text-muted">YOUR EMAIL</label>
+                  <label htmlFor="contact-email" className="font-mono text-xs tracking-widest text-text-muted">YOUR EMAIL</label>
                   <input
+                    id="contact-email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
                     type="email"
+                    autoComplete="email"
                     placeholder="Enter your email"
                     required
                     className="w-full bg-background border border-white/10 p-3 font-mono text-sm text-white focus:outline-none focus:border-danger transition-colors"
@@ -178,8 +189,9 @@ export function Contact({ id }: { id?: string }) {
               </div>
 
               <div className="space-y-2">
-                <label className="font-mono text-xs tracking-widest text-text-muted">SUBJECT</label>
+                <label htmlFor="contact-subject" className="font-mono text-xs tracking-widest text-text-muted">SUBJECT</label>
                 <input
+                  id="contact-subject"
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
@@ -191,8 +203,9 @@ export function Contact({ id }: { id?: string }) {
               </div>
 
               <div className="space-y-2">
-                <label className="font-mono text-xs tracking-widest text-text-muted">MESSAGE</label>
+                <label htmlFor="contact-message" className="font-mono text-xs tracking-widest text-text-muted">MESSAGE</label>
                 <textarea
+                  id="contact-message"
                   rows={6}
                   name="message"
                   value={formData.message}

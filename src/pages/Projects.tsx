@@ -162,7 +162,7 @@ export function Projects({ id }: { id?: string }) {
 
             <div className="flex justify-between items-start mb-6">
               <div>
-                <h3 className="text-xl font-display font-bold text-white tracking-widest">{project.title}</h3>
+                <h2 className="text-xl font-display font-bold text-white tracking-widest">{project.title}</h2>
                 <p className="text-xs font-mono text-text-muted mt-1">{project.category}</p>
               </div>
               <project.icon className={`w-10 h-10 text-${project.color} opacity-50`} />

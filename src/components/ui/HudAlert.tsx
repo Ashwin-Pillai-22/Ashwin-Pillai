@@ -79,8 +79,13 @@ export function HudAlert({ isOpen, onClose, title, message, type = 'info' }: Hud
                         </h3>
                       </div>
                     </div>
-                    <button onClick={onClose} className="text-text-muted hover:text-white transition-colors">
-                      <X className="w-5 h-5" />
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      aria-label="Close notification"
+                      className="text-text-muted hover:text-white transition-colors"
+                    >
+                      <X className="w-5 h-5" aria-hidden="true" />
                     </button>
                   </div>
                   

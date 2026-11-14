@@ -10,7 +10,7 @@ import { motion } from 'motion/react';
 export function Home({ id }: { id?: string }) {
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+  const handleClick = (e: React.MouseEvent<HTMLElement>, path: string) => {
     e.preventDefault();
     setIsMobileMenuOpen(false);
     const section = document.querySelector(path);
@@ -64,8 +64,14 @@ export function Home({ id }: { id?: string }) {
         {/* Right side visual placeholder / image container */}
         <div className="relative w-full aspect-square md:aspect-[4/5] max-w-md lg:max-w-lg mx-auto xl:ml-auto hud-border bg-surface/40 overflow-hidden group">
           <img
-            src= '/Profile1.jpg'
-            alt="Profile"
+            src="/Profile1.webp"
+            srcSet="/Profile1-480.webp 480w, /Profile1-720.webp 720w, /Profile1.webp 1000w"
+            sizes="(min-width: 1024px) 512px, (min-width: 768px) 448px, calc(100vw - 48px)"
+            alt="Ashwin Pillai"
+            width={1000}
+            height={1333}
+            fetchPriority="high"
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-700 grayscale group-hover:grayscale-0"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent pointer-events-none" />

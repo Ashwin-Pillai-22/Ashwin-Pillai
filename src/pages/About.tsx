@@ -1,10 +1,8 @@
 import React from 'react';
 import { PageTransition } from '@/components/PageTransition';
 import { HudCard } from '@/components/ui/HudCard';
-import { HudButton } from '@/components/ui/HudButton';
 import { Download, Target, ChevronUp, Code, Skull, Activity, Shield, FileText } from 'lucide-react';
 import { motion } from 'motion/react';
-
 
 export function About({ id }: { id?: string }) {
   return (
@@ -27,7 +25,7 @@ export function About({ id }: { id?: string }) {
         <div className="lg:col-span-4 space-y-6">
           <HudCard title="ID: AP24-DEV" className="p-0 overflow-hidden flex flex-col h-full">
             <div className="relative aspect-square w-full bg-surface/50">
-              <div className="absolute inset-0 bg-[url('/Profile2.png')] bg-cover bg-center " />
+              <div className="absolute inset-0 bg-[url('/Profile2.webp')] bg-cover bg-center " />
               <div className="absolute inset-0 bg-danger/20 mix-blend-multiply" />
               <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
               <div className="absolute bottom-16 left-4 font-mono text-[10px] text-danger rotate-90 origin-left">OPERATOR.24</div>
@@ -62,10 +60,13 @@ export function About({ id }: { id?: string }) {
                 </div>
               </div>
 
-              <a href='/Ashwin_Pillai_Resume.pdf' target='_blank' rel="noopener noreferrer" className="inline-flex items-center gap-2 w-full text-xs">
-                <HudButton variant="secondary" className='w-full'>
-                  <FileText className="w-4 h-4 mr-2" /> Resume
-                </HudButton>
+              <a
+                href="/Ashwin_Pillai_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative inline-flex items-center justify-center gap-2 w-full px-6 py-3 font-display font-semibold uppercase tracking-wider text-sm bg-surface border border-danger/30 text-danger hover:bg-danger/10 transition-colors duration-300"
+              >
+                <FileText className="w-4 h-4 mr-2" aria-hidden="true" /> Resume
               </a>
             </div>
           </HudCard>

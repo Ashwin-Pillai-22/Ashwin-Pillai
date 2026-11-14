@@ -2,16 +2,25 @@ import React from 'react';
 import { PageTransition } from '@/components/PageTransition';
 import { HudCard } from '@/components/ui/HudCard';
 import { ShieldCheck, FileCheck, Star, ShieldAlert, ExternalLink } from 'lucide-react';
-import { Certificate } from 'crypto';
 import { HudButton } from '@/components/ui/HudButton';
-import RedBullCertificate from '/certifications/RedBullCertificate.png';
-import AICertificate from '/certifications/AIFundamentalsCertificate.png';
-import MLcertificate from '/certifications/MLcertificate.png';
-import NinjaSlayground from '/certifications/NinjaSlayground.png';
-import JavaCertificate from '/certifications/JavaCertificate.png';
-import Unnati from '/certifications/UnnatiCerti.png';
-import PyForDS from '/certifications/PyForDS.png';
+import RedBullCertificate from '/certifications/RedBullCertificate.webp';
+import AICertificate from '/certifications/AIFundamentalsCertificate.webp';
+import MLcertificate from '/certifications/MLcertificate.webp';
+import NinjaSlayground from '/certifications/NinjaSlayground.webp';
+import JavaCertificate from '/certifications/JavaCertificate.webp';
+import Unnati from '/certifications/UnnatiCerti.webp';
+import PyForDS from '/certifications/PyForDS.webp';
 
+
+const imageSizes = new Map<string, { width: number; height: number }>([
+  [RedBullCertificate, { width: 900, height: 633 }],
+  [AICertificate, { width: 600, height: 600 }],
+  [MLcertificate, { width: 680, height: 680 }],
+  [PyForDS, { width: 900, height: 683 }],
+  [NinjaSlayground, { width: 900, height: 617 }],
+  [JavaCertificate, { width: 900, height: 657 }],
+  [Unnati, { width: 900, height: 650 }],
+]);
 
 const credentials = [
   {
@@ -115,7 +124,7 @@ const credentials = [
   
 ];
 
-const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+const handleClick = (e: React.MouseEvent<HTMLElement>, path: string) => {
   e.preventDefault();
   window.open(path, "_blank", "noopener,noreferrer");
 }
@@ -140,7 +149,7 @@ export function Credentials({ id }: { id?: string }) {
                   <cred.icon className={`w-6 h-6 ${cred.colorClasses.text}`} />
                 </div>
                 <div>
-                  <h3 className="text-xl font-display font-bold text-white tracking-widest group-hover:text-danger transition-colors leading-tight">{cred.title}</h3>
+                  <h2 className="text-xl font-display font-bold text-white tracking-widest group-hover:text-danger transition-colors leading-tight">{cred.title}</h2>
                   <p className="text-xs font-mono text-text-muted mt-2">{cred.issuer}</p>
                 </div>
               </div>
@@ -153,6 +162,10 @@ export function Credentials({ id }: { id?: string }) {
                 <img
                   src={cred.imageUrl}
                   alt={cred.title}
+                  width={imageSizes.get(cred.imageUrl)?.width ?? 900}
+                  height={imageSizes.get(cred.imageUrl)?.height ?? 633}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 mix-blend-luminosity group-hover:mix-blend-normal"
 
                 />

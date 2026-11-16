@@ -1,7 +1,7 @@
 import React from 'react';
 import { PageTransition } from '@/components/PageTransition';
 import { HudCard } from '@/components/ui/HudCard';
-import { Search, Filter, Plus, Target, Check, Pause, Activity, Shield, Hexagon } from 'lucide-react';
+import { Search, Filter, Plus, Target, Check, Pause, Activity, Shield, Hexagon, ArrowUpRight } from 'lucide-react';
 import { HudButton } from '@/components/ui/HudButton';
 import { motion } from 'motion/react';
 
@@ -15,7 +15,8 @@ const projects = [
     completed: 'May, 2024',
     team: 5,
     icon: Check,
-    color: 'success'
+    color: 'success',
+    link:'https://github.com/Ashwin-Pillai-22'
   },
   {
     title: 'Hire IQ',
@@ -26,7 +27,8 @@ const projects = [
     completed: 'May, 2026',
     team: 6,
     icon: Check,
-    color: 'success'
+    color: 'success',
+    link:'https://github.com/Ashwin-Pillai-22/HireIQ'
   },
   {
     title: 'Task Knight',
@@ -38,7 +40,8 @@ const projects = [
     due: 'TBD (To Be Determined)',
     team: 1,
     icon: Activity,
-    color: 'warning'
+    color: 'warning',
+    link:'https://github.com/Ashwin-Pillai-22/Task-Knight'
   },
   {
     title: 'Depression Detection',
@@ -49,18 +52,20 @@ const projects = [
     completed: 'July 2025',
     team: 2,
     icon: Check,
-    color: 'success'
+    color: 'success',
+    link:'https://github.com/Ashwin-Pillai-22/depression-detection'
   },
   {
-    title: 'YouTube Video Downloader GUI Application (.exe)',
-    category: 'Desktop Application | Python | GUI Development',
-    desc: 'Developed a GUI-based YouTube video downloader with executable (.exe) support, enabling users to download videos through a simple interface without installing additional dependencies.',
+    title: 'YT Downloader',
+    category: 'Developer Tools | Multimedia | Video & Audio Downloading',
+    desc: 'A local YouTube video & audio downloader with quality selection, MP3/M4A extraction, and real-time download progress.',
     status: 'COMPLETED',
     progress: 100,
-    completed: 'Dec, 2024',
+    completed: 'Nov, 2026',
     team: 1,
     icon: Hexagon,
-    color: 'success'
+    color: 'success',
+    link:'https://github.com/Ashwin-Pillai-22/YT-downloader'
   },
   {
     title: 'Snake Water Gun Game',
@@ -71,7 +76,8 @@ const projects = [
     completed: 'Nov, 2024',
     team: 1,
     icon: Hexagon,
-    color: 'success'
+    color: 'success',
+    link:'https://github.com/Ashwin-Pillai-22/Snake_Water_Gun_Game'
   },
 ];
 
@@ -153,11 +159,16 @@ export function Projects({ id }: { id?: string }) {
                 <span className={`w-1.5 h-1.5 rounded-full bg-${project.color}`} />
                 <span className={`text-${project.color}`}>{project.status}</span>
               </div>
-              <div className="flex gap-1">
-                <span className="w-1 h-1 bg-text-muted rounded-full" />
-                <span className="w-1 h-1 bg-text-muted rounded-full" />
-                <span className="w-1 h-1 bg-text-muted rounded-full" />
-              </div>
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit GitHub profile for ${project.title}`}
+                title="Visit GitHub profile"
+                className="text-text-muted hover:text-danger transition-colors"
+              >
+                <ArrowUpRight className="w-5 h-5" />
+              </a>
             </div>
 
             <div className="flex justify-between items-start mb-6">
@@ -168,7 +179,7 @@ export function Projects({ id }: { id?: string }) {
               <project.icon className={`w-10 h-10 text-${project.color} opacity-50`} />
             </div>
 
-            <p className="text-sm text-text-muted mb-8 flex-grow">{project.desc}</p>
+            <p className="text-sm text-text-muted mb-8 grow">{project.desc}</p>
 
             {project.status === 'ACTIVE' ? (
               <div className="space-y-2 mb-6">

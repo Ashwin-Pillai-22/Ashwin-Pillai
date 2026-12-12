@@ -61,7 +61,7 @@ export function About({ id }: { id?: string }) {
               </div>
 
               <a
-                href="/Ashwin_Pillai_Resume.pdf"
+                href="/ASHWIN_PILLAI.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="relative inline-flex items-center justify-center gap-2 w-full px-6 py-3 font-display font-semibold uppercase tracking-wider text-sm bg-surface border border-danger/30 text-danger hover:bg-danger/10 transition-colors duration-300"
